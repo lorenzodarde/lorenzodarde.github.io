@@ -100,14 +100,22 @@ nav .links a:hover{color:var(--on-deep)}
 .pidx a:hover{border-color:var(--ink)}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
 .proj.lead{grid-template-columns:minmax(0,1fr)}
-.proj.lead .media{aspect-ratio:21/9}
+.proj.lead .stage{aspect-ratio:21/9}
 .proj.lead .ptext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
 .proj.lead .ptext>.head,.proj.lead .ptext>.sum{grid-column:1}
 .proj.lead .ptext>.side{grid-column:2;grid-row:1/span 3}
-.media{margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--panel)}
-.media img{width:100%;height:100%;object-fit:cover;display:block}
-.ph{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:16px;text-align:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft)}
+.media{margin:0}
+.stage{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--panel)}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.media figcaption{font-size:13px;line-height:1.45;color:var(--soft);margin-top:8px;min-height:2.9em}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-top:4px}
+.thumbs button{flex:none;width:78px;height:54px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.75}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-pressed=true]{border-color:var(--hot);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:16px;text-align:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft)}
 .ph span{font-weight:650;font-size:15px}.ph small{font-size:13px;max-width:36ch}
+.proj.soon{align-items:center}.proj.soon .ph{aspect-ratio:auto;min-height:150px}
 .ctx{margin:0 0 6px;font-size:14px;color:var(--soft)}
 .proj h3{margin:0 0 12px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;font-weight:750;font-stretch:108%;text-wrap:balance}
 .proj p{margin:0 0 14px;max-width:68ch}
@@ -116,7 +124,7 @@ nav .links a:hover{color:var(--on-deep)}
 .res b{display:block;font-size:14px;color:var(--soft);font-weight:600}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .tags li{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--panel);color:var(--ink)}
-@media(max-width:760px){.proj,.proj.lead .ptext{grid-template-columns:minmax(0,1fr)}.proj.lead .ptext>.side{grid-column:1;grid-row:auto}.proj.lead .media{aspect-ratio:16/10}}
+@media(max-width:760px){.proj,.proj.lead .ptext{grid-template-columns:minmax(0,1fr)}.proj.lead .ptext>.side{grid-column:1;grid-row:auto}.proj.lead .stage{aspect-ratio:16/10}}
 </style>
 <main>
 <section class="band" id="projects">
@@ -166,11 +174,11 @@ nav .links a:hover{color:var(--on-deep)}
   <div class="wrap">
     <h2>Skills</h2>
     <dl class="sk">
-      <div><dt>Simulation</dt><dd>COMSOL Multiphysics, Abaqus, finite elements, computational homogenization, Monte Carlo methods, model validation</dd></div>
-      <div><dt>CAD and fabrication</dt><dd>Rhino surface modelling, FDM 3D printing, test rig design</dd></div>
+      <div><dt>Simulation</dt><dd>COMSOL Multiphysics, Abaqus, finite elements, computational homogenization, classical laminate theory, Monte Carlo methods, model validation</dd></div>
+      <div><dt>CAD and fabrication</dt><dd>Rhino (NURBS and SubD surfacing), nTop, FDM 3D printing, 3D scanning, CloudCompare, test rig design</dd></div>
       <div><dt>Computing</dt><dd>Python, MATLAB, SQL, Linux, shell scripting, Slurm, HPC (DelftBlue)</dd></div>
       <div><dt>Data</dt><dd>Azure, Databricks, Power BI, NumPy, Pandas; familiar with PyTorch</dd></div>
-      <div><dt>Lab and characterisation</dt><dd>IR thermography, thermocouples, XRD, SEM, FTIR</dd></div>
+      <div><dt>Lab and characterisation</dt><dd>IR thermography, thermocouples, XRD, SEM, Raman, ATR-FTIR</dd></div>
       <div><dt>Languages</dt><dd>Italian (native), English (C1, TOEIC 980/990), Spanish (basic)</dd></div>
     </dl>
   </div>
@@ -202,59 +210,91 @@ footer{background:var(--deep);color:var(--on-soft);font-size:13px;padding:0 max(
 
 <script>
 {
-/* Projects: edit here. To add a picture, put the file in media/ and set img: "media/name.jpg" */
+/* Projects: edit here. Images live in media/; each entry is [file, caption]. The first image is shown large. */
 const P=[
- {id:"pcm-lattice",short:"PCM lattices",ctx:"MSc thesis, TU Delft, 2026",title:"Thermal buffering in PCM-filled lattices",
-  sum:"Does the internal geometry of a 3D-printed lattice change how a phase-change material stores and releases heat? I tested gyroid, diamond and columnar PLA lattices filled with a bio-based PCM, in the lab and in COMSOL.",
-  did:["Designed a single-piece printed PLA sample with an integrated 0.6 mm shell, heated from below through an aluminium spreader, insulated with cork and monitored with an IR camera and thermocouples over 90-minute runs.",
-       "Built COMSOL models coupling conduction, surface-to-surface radiation and Boussinesq natural convection in the melted PCM (CrodaTherm 29).",
-       "Ran the computationally heavy coupled models on the DelftBlue cluster through Slurm."],
-  res:"Adding cavity radiation (ε = 0.9) cut the model–experiment temperature error from 1.06 K to 0.09 K. In the tests, the gyroid lattice melted most uniformly of the three geometries.",
-  tools:["COMSOL","HPC and Slurm","IR thermography","3D printing","Experimental validation"],
-  img:"",hint:"Rig cross-section, an IR frame mid-test, and the COMSOL temperature field"},
- {id:"tpms",short:"TPMS composites",ctx:"Research, TU Delft, 2026",title:"Stiffness and conductivity of TPMS composites",
-  sum:"Two-phase PLA/TPU composites built on triply periodic minimal surfaces. I computed their effective stiffness and thermal conductivity to map the trade-off between the two.",
-  did:["Wrote automated MATLAB workflows for voxel-based periodic finite-element homogenization, mechanical and thermal.",
-       "Ran gyroid and diamond topologies across 11 compositions, with 500 stochastic microstructures per topology, on DelftBlue.",
-       "Moved post-processing of the HPC results into self-contained Jupyter notebooks."],
-  res:"Above a second-phase volume fraction of about 0.30–0.35 the gyroid is stiffer than the diamond, the reverse of the usual order in the literature.",
-  tools:["MATLAB","Python and Jupyter","Voxel FEM","Homogenization","HPC"],
-  img:"",hint:"Stiffness against conductivity design-space plot, with the two unit cells"},
- {id:"hydrofoil",short:"CFRP hydrofoil",ctx:"Composite design project",title:"Carbon-fibre windsurf hydrofoil",
-  sum:"Laminate design for a CFRP windsurf hydrofoil, aiming for lower stresses and a stiffer foil.",
-  did:["Built a classical laminate theory model in MATLAB to evaluate layups under load.",
-       "Compared layup options on peak stress and tip deflection."],
-  res:"The final layup reduced peak stress by 35% and tip deflection by 58%.",
-  tools:["MATLAB","Classical laminate theory","CFRP"],
-  img:"",hint:"Foil geometry, layup table and deflection plot"},
- {id:"propeller",short:"Propeller CAD",ctx:"Team project",title:"Ship propeller reverse engineering",
-  sum:"Rebuilding a ship propeller as a clean CAD surface model from measured geometry.",
-  did:["Modelled the blade surfaces in Rhino with direct modelling commands, without Grasshopper.",
-       "Checked the CAD model against the measured geometry with the team."],
-  res:"The team's ICP alignment against the measured data gave a 0.41 mm RMS deviation.",
-  tools:["Rhino","Surface modelling","Reverse engineering"],
-  img:"",hint:"Final render and a deviation map of CAD against the measured data"},
- {id:"tube-bending",short:"Tube bending",ctx:"Exchange semester, NTNU Trondheim, 2024",title:"Stochastic surfaces in aluminium tube bending",
-  sum:"Monte Carlo modelling of stochastic surfaces, combined with finite-element simulation of aluminium tube bending.",
-  did:["Generated stochastic surface realisations with Monte Carlo methods.",
-       "Simulated the tube bending process with finite elements."],
-  res:"",
-  tools:["Finite elements","Monte Carlo","Metal forming"],
-  img:"",hint:"Bent tube model with its stress or strain field"},
- {id:"coatings",short:"Fusion coatings",ctx:"R&D internship, X-NANO, Milan, 2023",title:"Protective coatings for fusion reactors",
-  sum:"Characterising protective coatings after permeation and corrosion tests, for fusion reactor applications.",
-  did:["Ran XRD, SEM and FTIR characterisation of coated and uncoated samples after testing."],
-  res:"Coated samples showed a corrosion rate more than 80% lower than uncoated ones.",
-  tools:["XRD","SEM","FTIR","Corrosion testing"],
-  img:"",hint:"SEM cross-section of the coating and an XRD pattern"}
+ {id:"pcm-lattice",short:"PCM lattices",ctx:"MSc thesis, TU Delft and Politecnico di Milano, 2026",title:"Thermal buffering in PCM-filled lattices",
+  sum:"Part of TU Delft's PANTAREI project, which is developing 3D-printed building panels that regulate temperature with a phase-change material (PCM). I studied whether the internal geometry of a PLA lattice changes how the PCM absorbs and releases heat, in COMSOL and on a test rig I built.",
+  did:["Modelled PCM inclusions in COMSOL with the apparent heat capacity method. At equal PCM volume, eight cubes melted slightly faster than eight spheres, which expose 19% less interface area.",
+       "Designed gyroid, columnar and diamond lattices in nTop, printed them in PLA and filled them with CrodaTherm 29, a bio-based PCM melting at 29 °C.",
+       "Tested each geometry empty and PCM-filled on a 40 °C hot plate for 90 minutes, recording the top surface with an IR camera.",
+       "Rebuilt the experiment in COMSOL, from conduction only to surface-to-surface radiation and natural convection of the molten PCM, and ran the heavy models on the DelftBlue cluster."],
+  res:"The gyroid delayed the surface temperature rise the longest, with the flattest latent-heat plateau; the columnar lattice charged the PCM fastest but let heat through sooner. Adding cavity radiation (ε = 0.9) brought the model to within 0.1 K of the empty-sample experiment at 90 minutes, from 1.06 K with conduction alone.",
+  tools:["COMSOL","nTop","IR thermography","3D printing","DelftBlue HPC"],
+  imgs:[["pcm-ir-camera","IR camera frames of the columnar, diamond and gyroid samples, empty and PCM-filled."],
+        ["pcm-setup","Test setup: IR camera over the hot plate, printed samples and the PCM."],
+        ["pcm-geometries","Gyroid, columnar and diamond lattices designed in nTop."],
+        ["pcm-rig","Rig cross-section: hot plate, aluminium spreader, PLA lattice with PCM, IR camera above."],
+        ["pcm-temperature","Top-surface temperature over 90 minutes, empty (dashed) and PCM-filled (solid)."],
+        ["pcm-comsol-validation","COMSOL with conduction and cavity radiation, compared with the empty columnar experiment."],
+        ["pcm-inclusions","COMSOL study of inclusion shape: eight PCM cubes against eight spheres of the same volume."]]},
+ {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Stiffness and conductivity of two-phase composites",
+  sum:"Computational homogenization of PLA/TPU composites, to see how the arrangement of two materials controls stiffness and thermal conductivity at the same time.",
+  did:["Wrote a MATLAB voxel finite-element homogenization code with a randomizer that generates two-phase microstructures. It matches COMSOL's stationary result in under a second, against 2–3 s.",
+       "Ran a convergence study against an n = 100 reference and chose 25 voxels per side as the balance of accuracy and cost.",
+       "Ran 500 random microstructures for each of 11 compositions on DelftBlue and checked them against the Voigt–Reuss and Hashin–Shtrikman bounds.",
+       "Compared columnar, gyroid and diamond arrangements at fixed composition, with post-processing in Jupyter."],
+  res:"The columnar arrangement beats the whole random cloud in both properties at once. The gyroid becomes stiffer than the diamond above a TPU fraction of about 0.30, by up to 7% at 0.50, reversing the usual order reported in the literature.",
+  tools:["MATLAB","Voxel FEM","Homogenization","Python and Jupyter","DelftBlue HPC"],
+  imgs:[["tpms-configurations","Columnar, gyroid and diamond arrangements of the two phases at fixed composition."],
+        ["tpms-randomizer","A random two-phase voxel microstructure, with the TPU voxels shown."],
+        ["tpms-design-space","Design space over all compositions: effective conductivity against stiffness, 500 realisations per point."],
+        ["tpms-bounds","Finite-element results inside the Voigt–Reuss and Hashin–Shtrikman bounds."],
+        ["tpms-gyroid-diamond","Gyroid against diamond across compositions."]]},
+ {id:"hydrofoil",short:"CFRP hydrofoil",ctx:"Composite Materials for Structural Applications, Politecnico di Milano, 2025. Team of four.",title:"Carbon-fibre windsurf hydrofoil",
+  sum:"Structural design of a freeride windsurf foil: CFRP sandwich mast and wings on a PVC foam core, joined to a CNC-machined aluminium fuselage.",
+  did:["Selected the materials: Toray T800S/ER453 prepreg skins on Divinycell H80 foam, and 6061-T6 aluminium for the fuselage.",
+       "Derived the loads for an 85 kg rider at 15 m/s and sized mast, fuselage and wings with beam theory, using classical laminate theory for the skin's effective modulus of about 96 GPa.",
+       "Built simplified and realistic Abaqus models, with composite shell skins tied to solid foam cores.",
+       "Compared two layups and outlined manufacturing in split moulds with autoclave curing, at a material cost of about €154."],
+  res:"Swapping one 0° ply for a 90° ply, [0/±45/90]s instead of [0/0/±45]s, raised peak stress by 35% and deflection by 58%, so the [0/0/±45]s layup was kept.",
+  tools:["Abaqus","Classical laminate theory","CFRP sandwich","Beam theory"],
+  imgs:[["foil-real-model","Abaqus model of the realistic foil: displacement magnitude."],
+        ["foil-layup","Skin layup: eight plies, 1.6 mm in total."],
+        ["foil-displacement","Simplified model: displacement under lift, counter-lift, weight and drag."],
+        ["foil-stress","Maximum principal stress. The mast–fuselage joint is the most loaded point."],
+        ["foil-layup-comparison","Vertical displacement with the two layups."]]},
+ {id:"propeller",short:"Propeller CAD",ctx:"Surface Modeling for Engineering Applications, Politecnico di Milano, 2025. Team of three.",title:"Ship propeller: from scan to surface model",
+  sum:"Reverse engineering a ship propeller into a clean NURBS model: 3D scan, mesh repair, hub and blade modelling in Rhino, then a deviation check against the scan.",
+  did:["Modelled the blades in Rhino with direct commands, without Grasshopper: vertical sections with NetworkSrf, then Sweep2 with the leading and trailing edges as rails, checking continuity with zebra analysis.",
+       "Aligned the blades to the hub, joined them with BlendSrf and FilletEdge, and used MatchSrf for continuity across the blend.",
+       "The team covered the scan and mesh repair, the hub with its M8 thread and 16 transmission teeth, and the CloudCompare validation."],
+  res:"ICP alignment of the final CAD to the raw scan gave an RMS deviation of about 0.41 mm over 49,966 points.",
+  tools:["Rhino","NURBS surfacing","3D scanning","CloudCompare"],
+  imgs:[["prop-final","Final NURBS model in Rhino."],
+        ["prop-scan","The propeller set up for 3D scanning."],
+        ["prop-sweep2","Blade surface from Sweep2, with the leading and trailing edges as rails."],
+        ["prop-zebra","Zebra analysis to check surface continuity."],
+        ["prop-deviation","CloudCompare deviation map between the CAD blade and the scan."],
+        ["prop-render","Rendered final component."]]},
+ {id:"coatings",short:"Fusion coatings",ctx:"BSc thesis project with X-NANO, Milan, 2023. Team of six.",title:"Alumina coatings for fusion reactors",
+  sum:"In fusion reactor blankets such as ITER's and DEMO's, EUROFER-97 steel is in contact with liquid Pb-16Li, which corrodes it and lets hydrogen permeate. We characterised amorphous alumina coatings made by pulsed laser deposition as a protective barrier.",
+  did:["Characterised samples before and after Pb-16Li exposure and etching, with SEM in top view and cross-section, XRD, Raman and ATR-FTIR.",
+       "Identified deposition defects, partial crystallisation of the coating and corrosion attack on the samples."],
+  res:"Coated samples showed a corrosion rate more than 80% lower than uncoated steel.",
+  tools:["SEM","XRD","Raman","ATR-FTIR","Pulsed laser deposition"],
+  imgs:[["coat-cross-section","SEM cross-section of the alumina coating on steel."],
+        ["coat-xrd","XRD pattern of sample TRIEX 1 after etching, with γ-Al₂O₃ peaks marked."],
+        ["coat-samples","Tube samples used in the tests."],
+        ["coat-corrosion","SEM: deep corrosive attack on sample TRIEX 2."],
+        ["coat-sem-crystals","SEM top view of a sample surface at ×5,000."]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("");
+const src=f=>`media/${f}.webp`;
+document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("")+`<a href="#electronics">Electronics</a>`;
 document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj${i?"":" lead"}" id="${esc(p.id)}">
-<figure class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`:`<div class="ph"><span>Image to add</span><small>${esc(p.hint)}</small></div>`}</figure>
+<figure class="media"><div class="stage"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}"${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
+${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc(p.title)}">${p.imgs.map((m,k)=>`<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${esc(m[1])}"><img src="${src(m[0])}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</figure>
 <div class="ptext"><div class="head"><p class="ctx">${esc(p.ctx)}</p><h3>${esc(p.title)}</h3></div><p class="sum">${esc(p.sum)}</p>
 <div class="side"><ul class="did">${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>${p.res?`<p class="res"><b>Outcome</b>${esc(p.res)}</p>`:""}
-<ul class="tags">${p.tools.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div></article>`).join("");
+<ul class="tags">${p.tools.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div></article>`).join("")+
+`<article class="proj soon" id="electronics"><div class="ph"><span>Electronics and hardware</span><small>Projects in progress</small></div>
+<div class="ptext"><div class="head"><p class="ctx">Next</p><h3>Electronics and hardware</h3></div><p class="sum">Embedded electronics and hardware projects will appear here.</p></div></article>`;
+document.getElementById("plist").addEventListener("click",e=>{
+  const b=e.target.closest(".thumbs button");if(!b)return;
+  const a=b.closest("article"),p=P.find(x=>x.id===a.id),m=p.imgs[+b.dataset.k],im=a.querySelector(".stage img");
+  im.src=src(m[0]);im.alt=m[1];a.querySelector("figcaption").textContent=m[1];
+  a.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+});
 
 /* Hero illustration: gyroid slice, PCM in the cells, temperature rising from the base */
 const cv=document.getElementById("lat"),cx=cv.getContext("2d");
