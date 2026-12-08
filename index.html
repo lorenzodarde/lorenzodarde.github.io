@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenzo Dardengo</title>
+<meta name="claude:search" content="A personal portfolio website for a mechanical and materials engineer, with project case studies on multiphysics simulation, lattice structures, composites and CAD, an experience timeline, skills and contact details. Deep teal hero with an animated gyroid lattice heat illustration and a temperature colour bar. Similar to an engineering CV site or personal homepage.">
+<meta name="description" content="Lorenzo Dardengo, mechanical and materials engineer. Projects in multiphysics simulation, lattice structures, composites and CAD.">
+<meta property="og:title" content="Lorenzo Dardengo, mechanical and materials engineer">
+<meta property="og:description" content="Projects in multiphysics simulation, lattice structures, composites and CAD.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e3a47'/%3E%3Cpath d='M4 22c6-10 10 6 16-4s6-6 8-6' stroke='%23ff7a52' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, quiet, an engineer's notebook made public
+   IDEA: a simulation result view: the page opens on a post-processed field with its colour bar
+   PICTURE: a gyroid lattice slice filled with PCM, a melt front rising from the heated base
+   COLOUR and TYPE: deep teal field, coral hot end of the colour map; Archivo, expanded for titles
+   LAYOUT: name across the top, result strip under it, case studies as media + text rows */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1619);--ink:light-dark(#14232a,#e4ecee);--soft:light-dark(#53656c,#9cb0b6);
+--line:light-dark(#d6e0e3,#24373d);--panel:light-dark(#eef4f5,#12232a);
+--deep:light-dark(#0e3a47,#0a2a34);--on-deep:#e8f1f2;--on-soft:#a9c6cb;
+--hot:#ff7a52;--link:light-dark(#b23a17,#ff9572)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:800;font-stretch:115%;margin:0 0 .5em;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:var(--on-deep)}
+nav{padding:14px max(5vw,18px);background:var(--deep)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
+nav .me{font-weight:800;font-stretch:120%;color:var(--on-deep);text-decoration:none;letter-spacing:.01em}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav .links a{color:var(--on-soft);text-decoration:none;font-size:15px;padding:10px 0}
+nav .links a:hover{color:var(--on-deep)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.hero{padding:clamp(24px,4vw,56px) max(5vw,18px) clamp(32px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px clamp(32px,4.5vw,72px);align-items:end}
+.hero h1{margin:0;font-size:clamp(44px,8vw,112px);line-height:.92;font-weight:850;font-stretch:125%;letter-spacing:-.015em}
+.hero h1 span{display:block}
+.intro p{margin:0;max-width:54ch;color:var(--on-deep)}
+.intro .status{color:var(--on-soft);font-size:15px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:650;font-size:15px;text-decoration:none;border:1.5px solid var(--on-soft);color:var(--on-deep)}
+.btn:hover{border-color:var(--on-deep)}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#14232a}
+.btn.main:hover{background:#ff936f}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.result{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px)}
+.fig{position:relative;flex:1;height:clamp(220px,30vw,380px);border-radius:10px;overflow:hidden;background:#10343f}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cbar{position:relative;width:74px;flex:none}
+.cbar .grad{position:absolute;left:0;top:6px;bottom:6px;width:14px;border-radius:7px;background:linear-gradient(to top,#103440 0%,#38888e 33%,#f0c8aa 50%,#ff7a52 70%,#ffe28c 100%)}
+.cbar span{position:absolute;left:22px;font-size:13px;line-height:1.2;color:var(--on-soft);white-space:nowrap;transform:translateY(-50%)}
+.cbar .tm{color:var(--on-deep)}
+.cbar .tm::before{content:"";position:absolute;left:-26px;top:50%;width:18px;border-top:2px solid var(--on-deep)}
+.cap{margin:10px 0 0;font-size:13px;color:var(--on-soft);max-width:80ch}
+@media(max-width:520px){.cbar{width:54px}.cbar .tm b{display:none}}
+</style>
+<header class="top">
+  <nav aria-label="Main"><div class="wrap">
+    <a class="me" href="#">Lorenzo Dardengo</a>
+    <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </div></nav>
+  <div class="hero"><div class="wrap">
+    <div class="hgrid">
+    <h1><span>Lorenzo</span><span>Dardengo</span></h1>
+    <div class="intro">
+        <p>Mechanical and materials engineer finishing a double MSc at Politecnico di Milano. I build finite-element and multiphysics models of lattices, composites and heat transfer, run them on HPC clusters, and validate them against experiments I design.</p>
+        <p class="status">Based in Eindhoven, the Netherlands. Available from February 2027, open to relocation.</p>
+      <div class="acts">
+        <a class="btn main" href="#projects">See projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/lorenzo-dardengo">LinkedIn</a>
+      </div>
+    </div>
+    </div>
+    <div class="result">
+      <div class="fig" role="img" aria-label="Illustration of a gyroid lattice slice filled with phase-change material, with a melt front rising from the heated base"><canvas id="lat"></canvas></div>
+      <div class="cbar" aria-hidden="true"><div class="grad"></div><span style="top:6px">45 °C</span><span class="tm" style="top:64%">29 °C <b>melt</b></span><span style="top:calc(100% - 6px)">20 °C</span></div>
+    </div>
+    <p class="cap">Illustration drawn in your browser: a slice through a gyroid PLA lattice filled with phase-change material, heated from below. Not simulation data.</p>
+  </div></div>
+</header>
+
+<style>
+.pidx{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 clamp(28px,4vw,48px)}
+.pidx a{flex:none;font-size:14px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.pidx a:hover{border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.proj.lead{grid-template-columns:minmax(0,1fr)}
+.proj.lead .media{aspect-ratio:21/9}
+.proj.lead .ptext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
+.proj.lead .ptext>.head,.proj.lead .ptext>.sum{grid-column:1}
+.proj.lead .ptext>.side{grid-column:2;grid-row:1/span 3}
+.media{margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--panel)}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:16px;text-align:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft)}
+.ph span{font-weight:650;font-size:15px}.ph small{font-size:13px;max-width:36ch}
+.ctx{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.proj h3{margin:0 0 12px;font-size:clamp(22px,2.4vw,28px);line-height:1.15;font-weight:750;font-stretch:108%;text-wrap:balance}
+.proj p{margin:0 0 14px;max-width:68ch}
+.did{margin:0 0 16px;padding-left:1.1em}.did li{margin-bottom:6px;max-width:66ch}
+.res{border-left:3px solid var(--hot);padding-left:14px}
+.res b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.tags li{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--panel);color:var(--ink)}
+@media(max-width:760px){.proj,.proj.lead .ptext{grid-template-columns:minmax(0,1fr)}.proj.lead .ptext>.side{grid-column:1;grid-row:auto}.proj.lead .media{aspect-ratio:16/10}}
+</style>
+<main>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="pidx scroll" id="pidx"></div>
+    <div id="plist"></div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--panel)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.tl time{font-size:15px;color:var(--soft);white-space:nowrap;padding-top:2px}
+.tl h3{margin:0;font-size:19px;font-weight:700}
+.tl .org{margin:0 0 6px;color:var(--soft);font-size:15px}
+.tl p{margin:0;max-width:68ch}
+.sub{margin:clamp(32px,4vw,48px) 0 6px;font-size:20px;font-weight:750;font-stretch:110%}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li><time>Aug 2026 – Jan 2027</time><div><h3>Data Engineer Intern</h3><p class="org">ASML, Process Technology, Veldhoven</p><p>Designing Azure and Databricks data architecture for capacity and consumption data across more than ten production utilities, and a Python analytics platform that combines forecasts, infrastructure projects and cost analyses for DUV and EUV production planning.</p></div></li>
+      <li><time>Mar 2026 – Aug 2026</time><div><h3>Researcher, Mechanical Engineering</h3><p class="org">TU Delft, Delft</p><p>MSc thesis on PCM-filled lattices and computational homogenization of TPMS composites. Automated MATLAB and COMSOL workflows, run on the DelftBlue cluster with Slurm.</p></div></li>
+      <li><time>Aug 2024 – Dec 2024</time><div><h3>Exchange semester, Mechanical Engineering</h3><p class="org">NTNU, Trondheim</p><p>Monte Carlo surface modelling and finite-element simulation of aluminium tube bending.</p></div></li>
+      <li><time>Mar 2023 – Jul 2023</time><div><h3>R&amp;D Intern</h3><p class="org">X-NANO, Milan</p><p>XRD, SEM and FTIR characterisation of protective coatings after permeation and corrosion tests, for fusion reactor applications.</p></div></li>
+    </ol>
+    <p class="sub">Education</p>
+    <ol class="tl">
+      <li><time>Sep 2023 – Apr 2027</time><div><h3>Double MSc, Mechanical Engineering and Materials &amp; Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p><p>GPA 28.8/30 and 29/30. Thesis research at TU Delft.</p></div></li>
+      <li><time>Sep 2020 – Sep 2023</time><div><h3>BSc, Materials and Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px);margin:0}
+.sk div{padding:16px 0;border-top:1px solid var(--line)}
+.sk dt{font-weight:700;margin-bottom:4px}
+.sk dd{margin:0;color:var(--soft)}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="sk">
+      <div><dt>Simulation</dt><dd>COMSOL Multiphysics, Abaqus, finite elements, computational homogenization, Monte Carlo methods, model validation</dd></div>
+      <div><dt>CAD and fabrication</dt><dd>Rhino surface modelling, FDM 3D printing, test rig design</dd></div>
+      <div><dt>Computing</dt><dd>Python, MATLAB, SQL, Linux, shell scripting, Slurm, HPC (DelftBlue)</dd></div>
+      <div><dt>Data</dt><dd>Azure, Databricks, Power BI, NumPy, Pandas; familiar with PyTorch</dd></div>
+      <div><dt>Lab and characterisation</dt><dd>IR thermography, thermocouples, XRD, SEM, FTIR</dd></div>
+      <div><dt>Languages</dt><dd>Italian (native), English (C1, TOEIC 980/990), Spanish (basic)</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<style>
+.contact{background:var(--deep);color:var(--on-deep)}
+.contact p{max-width:60ch;margin:0 0 20px}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 28px}
+.contact li{padding:14px 0;border-top:1px solid rgba(233,242,243,.18)}
+.contact li b{display:block;font-size:14px;font-weight:600;color:var(--on-soft)}
+.contact a{color:var(--on-deep);overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--on-soft);font-size:13px;padding:0 max(5vw,18px) 28px}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Available from February 2027 for engineering roles, and open to relocating. Email is the fastest way to reach me.</p>
+    <ul>
+      <li><b>Email</b><a href="mailto:lorenzodardengo2001@gmail.com">lorenzodardengo2001@gmail.com</a></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/lorenzo-dardengo">linkedin.com/in/lorenzo-dardengo</a></li>
+      <li><b>GitHub</b><a href="https://github.com/lorenzodarde">github.com/lorenzodarde</a></li>
+      <li><b>Location</b>Eindhoven, the Netherlands</li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Lorenzo Dardengo</div></footer>
+
+<script>
+{
+/* Projects: edit here. To add a picture, put the file in media/ and set img: "media/name.jpg" */
+const P=[
+ {id:"pcm-lattice",short:"PCM lattices",ctx:"MSc thesis, TU Delft, 2026",title:"Thermal buffering in PCM-filled lattices",
+  sum:"Does the internal geometry of a 3D-printed lattice change how a phase-change material stores and releases heat? I tested gyroid, diamond and columnar PLA lattices filled with a bio-based PCM, in the lab and in COMSOL.",
+  did:["Designed a single-piece printed PLA sample with an integrated 0.6 mm shell, heated from below through an aluminium spreader, insulated with cork and monitored with an IR camera and thermocouples over 90-minute runs.",
+       "Built COMSOL models coupling conduction, surface-to-surface radiation and Boussinesq natural convection in the melted PCM (CrodaTherm 29).",
+       "Ran the computationally heavy coupled models on the DelftBlue cluster through Slurm."],
+  res:"Adding cavity radiation (ε = 0.9) cut the model–experiment temperature error from 1.06 K to 0.09 K. In the tests, the gyroid lattice melted most uniformly of the three geometries.",
+  tools:["COMSOL","HPC and Slurm","IR thermography","3D printing","Experimental validation"],
+  img:"",hint:"Rig cross-section, an IR frame mid-test, and the COMSOL temperature field"},
+ {id:"tpms",short:"TPMS composites",ctx:"Research, TU Delft, 2026",title:"Stiffness and conductivity of TPMS composites",
+  sum:"Two-phase PLA/TPU composites built on triply periodic minimal surfaces. I computed their effective stiffness and thermal conductivity to map the trade-off between the two.",
+  did:["Wrote automated MATLAB workflows for voxel-based periodic finite-element homogenization, mechanical and thermal.",
+       "Ran gyroid and diamond topologies across 11 compositions, with 500 stochastic microstructures per topology, on DelftBlue.",
+       "Moved post-processing of the HPC results into self-contained Jupyter notebooks."],
+  res:"Above a second-phase volume fraction of about 0.30–0.35 the gyroid is stiffer than the diamond, the reverse of the usual order in the literature.",
+  tools:["MATLAB","Python and Jupyter","Voxel FEM","Homogenization","HPC"],
+  img:"",hint:"Stiffness against conductivity design-space plot, with the two unit cells"},
+ {id:"hydrofoil",short:"CFRP hydrofoil",ctx:"Composite design project",title:"Carbon-fibre windsurf hydrofoil",
+  sum:"Laminate design for a CFRP windsurf hydrofoil, aiming for lower stresses and a stiffer foil.",
+  did:["Built a classical laminate theory model in MATLAB to evaluate layups under load.",
+       "Compared layup options on peak stress and tip deflection."],
+  res:"The final layup reduced peak stress by 35% and tip deflection by 58%.",
+  tools:["MATLAB","Classical laminate theory","CFRP"],
+  img:"",hint:"Foil geometry, layup table and deflection plot"},
+ {id:"propeller",short:"Propeller CAD",ctx:"Team project",title:"Ship propeller reverse engineering",
+  sum:"Rebuilding a ship propeller as a clean CAD surface model from measured geometry.",
+  did:["Modelled the blade surfaces in Rhino with direct modelling commands, without Grasshopper.",
+       "Checked the CAD model against the measured geometry with the team."],
+  res:"The team's ICP alignment against the measured data gave a 0.41 mm RMS deviation.",
+  tools:["Rhino","Surface modelling","Reverse engineering"],
+  img:"",hint:"Final render and a deviation map of CAD against the measured data"},
+ {id:"tube-bending",short:"Tube bending",ctx:"Exchange semester, NTNU Trondheim, 2024",title:"Stochastic surfaces in aluminium tube bending",
+  sum:"Monte Carlo modelling of stochastic surfaces, combined with finite-element simulation of aluminium tube bending.",
+  did:["Generated stochastic surface realisations with Monte Carlo methods.",
+       "Simulated the tube bending process with finite elements."],
+  res:"",
+  tools:["Finite elements","Monte Carlo","Metal forming"],
+  img:"",hint:"Bent tube model with its stress or strain field"},
+ {id:"coatings",short:"Fusion coatings",ctx:"R&D internship, X-NANO, Milan, 2023",title:"Protective coatings for fusion reactors",
+  sum:"Characterising protective coatings after permeation and corrosion tests, for fusion reactor applications.",
+  did:["Ran XRD, SEM and FTIR characterisation of coated and uncoated samples after testing."],
+  res:"Coated samples showed a corrosion rate more than 80% lower than uncoated ones.",
+  tools:["XRD","SEM","FTIR","Corrosion testing"],
+  img:"",hint:"SEM cross-section of the coating and an XRD pattern"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("");
+document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj${i?"":" lead"}" id="${esc(p.id)}">
+<figure class="media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`:`<div class="ph"><span>Image to add</span><small>${esc(p.hint)}</small></div>`}</figure>
+<div class="ptext"><div class="head"><p class="ctx">${esc(p.ctx)}</p><h3>${esc(p.title)}</h3></div><p class="sum">${esc(p.sum)}</p>
+<div class="side"><ul class="did">${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>${p.res?`<p class="res"><b>Outcome</b>${esc(p.res)}</p>`:""}
+<ul class="tags">${p.tools.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div></article>`).join("");
+
+/* Hero illustration: gyroid slice, PCM in the cells, temperature rising from the base */
+const cv=document.getElementById("lat"),cx=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T0=20,TH=45,TM=29,DUR=7000;
+const S=[[0,[16,52,64]],[.33,[56,136,142]],[.5,[240,200,170]],[.7,[255,122,82]],[1,[255,226,140]]];
+const cmap=v=>{v=Math.max(0,Math.min(1,v));let i=1;while(i<S.length-1&&v>S[i][0])i++;const[a,ca]=S[i-1],[b,cb]=S[i],f=(v-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*f)};
+let A=null,W=0,H=0,img=null,start=0,raf=0;
+function field(){
+  const r=cv.parentElement.getBoundingClientRect(),s=Math.min(devicePixelRatio||1,2)*.6;
+  W=Math.max(1,Math.round(r.width*s));H=Math.max(1,Math.round(r.height*s));cv.width=W;cv.height=H;
+  const cell=Math.max(46,Math.min(84,r.width/14))*s,k=2*Math.PI/cell,z=Math.PI/4,sz=Math.sin(z),cz=Math.cos(z);
+  A=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const g=Math.abs(Math.sin(k*x)*Math.cos(k*y)+Math.sin(k*y)*cz+sz*Math.cos(k*x));
+    const t=Math.max(0,Math.min(1,(g-.2)/.14));A[y*W+x]=t*t*(3-2*t);
+  }
+  img=cx.createImageData(W,H);
+}
+function paint(p){
+  const L=.06+.42*p,d=img.data,wall=[244,247,247],Tr=[];
+  for(let y=0;y<H;y++)Tr[y]=T0+(TH-T0)*Math.exp(-(1-y/(H-1))/L);
+  for(let y=0;y<H;y++){
+    const T=Tr[y];
+    let c=cmap((T-T0)/(TH-T0));
+    if(T<TM)c=c.map(v=>v*.82+14);
+    if(y<H-1&&T<TM&&Tr[y+1]>=TM||y>0&&T>=TM&&Tr[y-1]<TM)c=[255,246,226];
+    const w=c.map((v,k)=>v*.3+wall[k]*.7);
+    for(let x=0;x<W;x++){const a=A[y*W+x],i=(y*W+x)*4;d[i]=w[0]+(c[0]-w[0])*a;d[i+1]=w[1]+(c[1]-w[1])*a;d[i+2]=w[2]+(c[2]-w[2])*a;d[i+3]=255}
+  }
+  cx.putImageData(img,0,0);
+}
+function frame(now){
+  if(!start)start=now;const t=Math.min(1,(now-start)/DUR),p=1-Math.pow(1-t,3);
+  paint(p);if(t<1)raf=requestAnimationFrame(frame);
+}
+function run(){cancelAnimationFrame(raf);field();if(reduce||start&&performance.now()-start>DUR)paint(1);else raf=requestAnimationFrame(frame)}
+const ro=new ResizeObserver(()=>run());ro.observe(cv.parentElement);
+}
+</script>
+</body>
+</html>
