@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorenzo Dardengo</title>
-<meta name="claude:search" content="A personal portfolio website for a mechanical and materials engineer, with project case studies on multiphysics simulation, lattice structures, composites and CAD, an experience timeline, skills and contact details. Deep teal hero with a decorative contour-line pattern banner beside a portrait photo. Similar to an engineering CV site or personal homepage.">
+<meta name="claude:search" content="A personal portfolio website for a mechanical and materials engineer, with project case studies on multiphysics simulation, lattice structures, composites and CAD, an experience timeline, skills and contact details. Deep teal hero with a faint decorative contour-line pattern behind the header, with a portrait photo next to the name. Similar to an engineering CV site or personal homepage.">
 <meta name="description" content="Lorenzo Dardengo, mechanical and materials engineer. Projects in multiphysics simulation, lattice structures, composites and CAD.">
 <meta property="og:title" content="Lorenzo Dardengo, mechanical and materials engineer">
 <meta property="og:description" content="Projects in multiphysics simulation, lattice structures, composites and CAD.">
@@ -46,35 +46,37 @@ nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
 nav .links a{color:var(--on-soft);text-decoration:none;font-size:15px;padding:10px 0}
 nav .links a:hover{color:var(--on-deep)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-.hero{padding:clamp(24px,4vw,56px) max(5vw,18px) clamp(32px,4vw,56px)}
-.hgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px clamp(32px,4.5vw,72px);align-items:end}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,4.5vw,64px) max(5vw,18px) clamp(36px,5vw,72px)}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>.wrap{position:relative}
+.hgrid{display:grid;grid-template-columns:clamp(220px,24vw,320px) minmax(0,1fr);gap:24px clamp(32px,4.5vw,64px);align-items:stretch}
+.hmain{display:flex;flex-direction:column;justify-content:flex-end}
 .hero h1{margin:0;font-size:clamp(44px,8vw,112px);line-height:.92;font-weight:850;font-stretch:125%;letter-spacing:-.015em}
 .hero h1 span{display:block}
-.intro p{margin:0;max-width:54ch;color:var(--on-deep)}
+.intro{margin-top:clamp(18px,2.4vw,28px)}
+.intro p{margin:0;max-width:62ch;color:var(--on-deep)}
 .intro .status{color:var(--on-soft);font-size:15px;margin-top:8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:650;font-size:15px;text-decoration:none;border:1.5px solid var(--on-soft);color:var(--on-deep)}
 .btn:hover{border-color:var(--on-deep)}
 .btn.main{background:var(--hot);border-color:var(--hot);color:#14232a}
 .btn.main:hover{background:#ff936f}
-@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .intro .now{font-weight:700;font-size:19px;line-height:1.35;margin-bottom:10px}
-.banner{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px);height:clamp(200px,26vw,340px)}
-.fig{position:relative;flex:1;border-radius:10px;overflow:hidden;background:#10343f}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.portrait{position:relative;flex:none;width:clamp(150px,22vw,280px);margin:0;border-radius:10px;overflow:hidden;background:#1c4a56}
+.portrait{position:relative;margin:0;min-height:340px;border-radius:12px;overflow:hidden;background:#1c4a56;box-shadow:0 0 0 1px rgba(233,242,243,.14)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .portrait span{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(36px,5vw,64px);font-weight:850;font-stretch:125%;color:var(--on-soft)}
 .portrait.noimg img{display:none}.portrait.noimg span{display:grid}
-@media(max-width:520px){.banner{height:180px}.portrait{width:132px}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.portrait{width:150px;height:190px;min-height:0}}
 </style>
 <header class="top">
   <nav aria-label="Main"><div class="wrap">
     <a class="me" href="#">Lorenzo Dardengo</a>
     <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
   </div></nav>
-  <div class="hero"><div class="wrap">
+  <div class="hero"><canvas id="lat" aria-hidden="true"></canvas><div class="wrap">
     <div class="hgrid">
+    <figure class="portrait"><img src="https://avatars.githubusercontent.com/u/276557698?v=4&amp;s=460" alt="Portrait of Lorenzo Dardengo" width="460" height="460"><span aria-hidden="true">LD</span></figure>
+    <div class="hmain">
     <h1><span>Lorenzo</span><span>Dardengo</span></h1>
     <div class="intro">
         <p class="now">Data Engineer Intern at ASML, CRE Process Technology, Veldhoven.</p>
@@ -86,9 +88,6 @@ nav .links a:hover{color:var(--on-deep)}
       </div>
     </div>
     </div>
-    <div class="banner">
-      <div class="fig" aria-hidden="true"><canvas id="lat"></canvas></div>
-      <figure class="portrait"><img src="https://avatars.githubusercontent.com/u/276557698?v=4&amp;s=460" alt="Portrait of Lorenzo Dardengo" width="460" height="460"><span aria-hidden="true">LD</span></figure>
     </div>
   </div></div>
 </header>
@@ -151,12 +150,12 @@ nav .links a:hover{color:var(--on-deep)}
     <ol class="tl">
       <li><time>Aug 2026 – Jan 2027</time><div><h3>Data Engineer Intern</h3><p class="org">ASML, CRE Process Technology, Veldhoven</p><p>Designing Azure and Databricks data architecture for capacity and consumption data across more than ten production utilities, and a Python analytics platform that combines forecasts, infrastructure projects and cost analyses for DUV and EUV production planning.</p></div></li>
       <li><time>Mar 2026 – Aug 2026</time><div><h3>Researcher, Mechanical Engineering</h3><p class="org">TU Delft, Delft</p><p>MSc thesis on PCM-filled lattices and computational homogenization of TPMS composites. Automated MATLAB and COMSOL workflows, run on the DelftBlue cluster with Slurm.</p></div></li>
-      <li><time>Aug 2024 – Dec 2024</time><div><h3>Exchange semester, Mechanical Engineering</h3><p class="org">NTNU, Trondheim</p><p>Monte Carlo surface modelling and finite-element simulation of aluminium tube bending.</p></div></li>
       <li><time>Mar 2023 – Jul 2023</time><div><h3>R&amp;D Intern</h3><p class="org">X-NANO, Milan</p><p>XRD, SEM and FTIR characterisation of protective coatings after permeation and corrosion tests, for fusion reactor applications.</p></div></li>
     </ol>
     <p class="sub">Education</p>
     <ol class="tl">
       <li><time>Sep 2023 – Apr 2027</time><div><h3>Double MSc, Mechanical Engineering and Materials &amp; Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p><p>GPA 28.8/30 and 29/30. Thesis research at TU Delft.</p></div></li>
+      <li><time>Aug 2024 – Dec 2024</time><div><h3>Exchange semester, Mechanical Engineering</h3><p class="org">NTNU, Trondheim</p><p>Monte Carlo surface modelling and finite-element simulation of aluminium tube bending.</p></div></li>
       <li><time>Sep 2020 – Sep 2023</time><div><h3>BSc, Materials and Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p></div></li>
     </ol>
   </div>
@@ -295,14 +294,14 @@ document.getElementById("plist").addEventListener("click",e=>{
   a.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
 });
 
-/* Hero banner: decorative contour lines of a smooth field, drawn once with a left-to-right sweep */
+/* Hero background: decorative contour lines of a smooth field, drawn once with a left-to-right sweep */
 const me=document.querySelector(".portrait"),mi=me.querySelector("img");
 const noimg=()=>me.classList.add("noimg");mi.addEventListener("error",noimg);if(mi.complete&&mi.naturalWidth===0)noimg();
 const cv=document.getElementById("lat"),cx=cv.getContext("2d");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=1600;
-const C=[[0,[95,179,179]],[.55,[255,122,82]],[1,[255,226,140]]],BG=[16,52,64];
+const C=[[0,[95,179,179]],[.55,[255,122,82]],[1,[255,226,140]]];
 const grad=v=>{let i=1;while(i<C.length-1&&v>C[i][0])i++;const[a,ca]=C[i-1],[b,cb]=C[i],f=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,k)=>c+(cb[k]-c)*f)};
-let W=0,H=0,L=null,B=null,img=null,start=0,raf=0;
+let W=0,H=0,L=null,img=null,start=0,raf=0;
 function field(){
   const r=cv.parentElement.getBoundingClientRect(),s=Math.min(devicePixelRatio||1,1.5);
   W=Math.max(1,Math.round(r.width*s));H=Math.max(1,Math.round(r.height*s));cv.width=W;cv.height=H;
@@ -311,11 +310,11 @@ function field(){
     const u=x/s,v=y/s;
     F[y*W+x]=K*(.9*Math.sin(u*.0105+.7*Math.sin(v*.012))+.7*Math.sin(v*.016+1.2*Math.sin(u*.0068))+.45*Math.sin((u+v)*.0058+1.7));
   }
-  L=new Float32Array(W*H);B=new Uint8Array(W*H);
+  L=new Float32Array(W*H);
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
     const i=y*W+x,f=F[i],gx=(F[i+1]-F[i-1])/2,gy=(F[i+W]-F[i-W])/2,g=Math.hypot(gx,gy)||1e-4;
     const d=Math.abs(f-Math.round(f))/g,t=Math.max(0,Math.min(1,(d-.55*s)/(.9*s)));
-    L[i]=1-t*t*(3-2*t);B[i]=Math.floor(f)&1;
+    L[i]=1-t*t*(3-2*t);
   }
   img=cx.createImageData(W,H);
 }
@@ -324,8 +323,8 @@ function paint(p){
   for(let x=0;x<W;x++){
     const c=grad((x/W)*.75+.25*Math.sin(x/W*Math.PI)),m=Math.max(0,Math.min(1,(edge-x)/60));
     for(let y=0;y<H;y++){
-      const i=y*W+x,k=i*4,a=L[i]*m*(.55+.45*(1-y/H)),b=B[i]?6:0;
-      d[k]=BG[0]+b+(c[0]-BG[0]-b)*a;d[k+1]=BG[1]+b+(c[1]-BG[1]-b)*a;d[k+2]=BG[2]+b+(c[2]-BG[2]-b)*a;d[k+3]=255;
+      const i=y*W+x,k=i*4,a=L[i]*m*(.12+.22*(y/H));
+      d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=a*255;
     }
   }
   cx.putImageData(img,0,0);
