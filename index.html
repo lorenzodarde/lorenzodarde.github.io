@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorenzo Dardengo</title>
-<meta name="claude:search" content="A personal portfolio website for a mechanical and materials engineer, with project case studies on multiphysics simulation, lattice structures, composites and CAD, an experience timeline, skills and contact details. Deep teal hero with an animated gyroid lattice heat illustration and a temperature colour bar. Similar to an engineering CV site or personal homepage.">
+<meta name="claude:search" content="A personal portfolio website for a mechanical and materials engineer, with project case studies on multiphysics simulation, lattice structures, composites and CAD, an experience timeline, skills and contact details. Deep teal hero with a decorative contour-line pattern banner beside a portrait photo. Similar to an engineering CV site or personal homepage.">
 <meta name="description" content="Lorenzo Dardengo, mechanical and materials engineer. Projects in multiphysics simulation, lattice structures, composites and CAD.">
 <meta property="og:title" content="Lorenzo Dardengo, mechanical and materials engineer">
 <meta property="og:description" content="Projects in multiphysics simulation, lattice structures, composites and CAD.">
@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: precise, quiet, an engineer's notebook made public
-   IDEA: a simulation result view: the page opens on a post-processed field with its colour bar
-   PICTURE: a gyroid lattice slice filled with PCM, a melt front rising from the heated base
+   IDEA: a contour plot as a banner: smooth isolines in the hot end of a colour map
+   PICTURE: decorative contour-line banner beside a portrait
    COLOUR and TYPE: deep teal field, coral hot end of the colour map; Archivo, expanded for titles
-   LAYOUT: name across the top, result strip under it, case studies as media + text rows */
+   LAYOUT: name and intro across the top, banner + portrait under it, case studies as media + text rows */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1619);--ink:light-dark(#14232a,#e4ecee);--soft:light-dark(#53656c,#9cb0b6);
 --line:light-dark(#d6e0e3,#24373d);--panel:light-dark(#eef4f5,#12232a);
@@ -58,16 +58,15 @@ nav .links a:hover{color:var(--on-deep)}
 .btn.main{background:var(--hot);border-color:var(--hot);color:#14232a}
 .btn.main:hover{background:#ff936f}
 @media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
-.result{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px)}
-.fig{position:relative;flex:1;height:clamp(220px,30vw,380px);border-radius:10px;overflow:hidden;background:#10343f}
+.intro .now{font-weight:700;font-size:19px;line-height:1.35;margin-bottom:10px}
+.banner{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px);height:clamp(200px,26vw,340px)}
+.fig{position:relative;flex:1;border-radius:10px;overflow:hidden;background:#10343f}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.cbar{position:relative;width:74px;flex:none}
-.cbar .grad{position:absolute;left:0;top:6px;bottom:6px;width:14px;border-radius:7px;background:linear-gradient(to top,#103440 0%,#38888e 33%,#f0c8aa 50%,#ff7a52 70%,#ffe28c 100%)}
-.cbar span{position:absolute;left:22px;font-size:13px;line-height:1.2;color:var(--on-soft);white-space:nowrap;transform:translateY(-50%)}
-.cbar .tm{color:var(--on-deep)}
-.cbar .tm::before{content:"";position:absolute;left:-26px;top:50%;width:18px;border-top:2px solid var(--on-deep)}
-.cap{margin:10px 0 0;font-size:13px;color:var(--on-soft);max-width:80ch}
-@media(max-width:520px){.cbar{width:54px}.cbar .tm b{display:none}}
+.portrait{position:relative;flex:none;width:clamp(150px,22vw,280px);margin:0;border-radius:10px;overflow:hidden;background:#1c4a56}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.portrait span{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(36px,5vw,64px);font-weight:850;font-stretch:125%;color:var(--on-soft)}
+.portrait.noimg img{display:none}.portrait.noimg span{display:grid}
+@media(max-width:520px){.banner{height:180px}.portrait{width:132px}}
 </style>
 <header class="top">
   <nav aria-label="Main"><div class="wrap">
@@ -78,6 +77,7 @@ nav .links a:hover{color:var(--on-deep)}
     <div class="hgrid">
     <h1><span>Lorenzo</span><span>Dardengo</span></h1>
     <div class="intro">
+        <p class="now">Currently Data Engineer Intern at ASML, Process Technology, Veldhoven.</p>
         <p>Mechanical and materials engineer finishing a double MSc at Politecnico di Milano. I build finite-element and multiphysics models of lattices, composites and heat transfer, run them on HPC clusters, and validate them against experiments I design.</p>
         <p class="status">Based in Eindhoven, the Netherlands. Available from February 2027, open to relocation.</p>
       <div class="acts">
@@ -86,11 +86,10 @@ nav .links a:hover{color:var(--on-deep)}
       </div>
     </div>
     </div>
-    <div class="result">
-      <div class="fig" role="img" aria-label="Illustration of a gyroid lattice slice filled with phase-change material, with a melt front rising from the heated base"><canvas id="lat"></canvas></div>
-      <div class="cbar" aria-hidden="true"><div class="grad"></div><span style="top:6px">45 °C</span><span class="tm" style="top:64%">29 °C <b>melt</b></span><span style="top:calc(100% - 6px)">20 °C</span></div>
+    <div class="banner">
+      <div class="fig" aria-hidden="true"><canvas id="lat"></canvas></div>
+      <figure class="portrait"><img src="https://avatars.githubusercontent.com/u/276557698?v=4&amp;s=460" alt="Portrait of Lorenzo Dardengo" width="460" height="460"><span aria-hidden="true">LD</span></figure>
     </div>
-    <p class="cap">Illustration drawn in your browser: a slice through a gyroid PLA lattice filled with phase-change material, heated from below. Not simulation data.</p>
   </div></div>
 </header>
 
@@ -296,41 +295,42 @@ document.getElementById("plist").addEventListener("click",e=>{
   a.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
 });
 
-/* Hero illustration: gyroid slice, PCM in the cells, temperature rising from the base */
+/* Hero banner: decorative contour lines of a smooth field, drawn once with a left-to-right sweep */
+const me=document.querySelector(".portrait"),mi=me.querySelector("img");
+const noimg=()=>me.classList.add("noimg");mi.addEventListener("error",noimg);if(mi.complete&&mi.naturalWidth===0)noimg();
 const cv=document.getElementById("lat"),cx=cv.getContext("2d");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const T0=20,TH=45,TM=29,DUR=7000;
-const S=[[0,[16,52,64]],[.33,[56,136,142]],[.5,[240,200,170]],[.7,[255,122,82]],[1,[255,226,140]]];
-const cmap=v=>{v=Math.max(0,Math.min(1,v));let i=1;while(i<S.length-1&&v>S[i][0])i++;const[a,ca]=S[i-1],[b,cb]=S[i],f=(v-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*f)};
-let A=null,W=0,H=0,img=null,start=0,raf=0;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=1600;
+const C=[[0,[95,179,179]],[.55,[255,122,82]],[1,[255,226,140]]],BG=[16,52,64];
+const grad=v=>{let i=1;while(i<C.length-1&&v>C[i][0])i++;const[a,ca]=C[i-1],[b,cb]=C[i],f=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,k)=>c+(cb[k]-c)*f)};
+let W=0,H=0,L=null,B=null,img=null,start=0,raf=0;
 function field(){
-  const r=cv.parentElement.getBoundingClientRect(),s=Math.min(devicePixelRatio||1,2)*.6;
+  const r=cv.parentElement.getBoundingClientRect(),s=Math.min(devicePixelRatio||1,1.5);
   W=Math.max(1,Math.round(r.width*s));H=Math.max(1,Math.round(r.height*s));cv.width=W;cv.height=H;
-  const cell=Math.max(46,Math.min(84,r.width/14))*s,k=2*Math.PI/cell,z=Math.PI/4,sz=Math.sin(z),cz=Math.cos(z);
-  A=new Float32Array(W*H);
+  const F=new Float32Array(W*H),K=3.4;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    const g=Math.abs(Math.sin(k*x)*Math.cos(k*y)+Math.sin(k*y)*cz+sz*Math.cos(k*x));
-    const t=Math.max(0,Math.min(1,(g-.2)/.14));A[y*W+x]=t*t*(3-2*t);
+    const u=x/s,v=y/s;
+    F[y*W+x]=K*(.9*Math.sin(u*.0105+.7*Math.sin(v*.012))+.7*Math.sin(v*.016+1.2*Math.sin(u*.0068))+.45*Math.sin((u+v)*.0058+1.7));
+  }
+  L=new Float32Array(W*H);B=new Uint8Array(W*H);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const i=y*W+x,f=F[i],gx=(F[i+1]-F[i-1])/2,gy=(F[i+W]-F[i-W])/2,g=Math.hypot(gx,gy)||1e-4;
+    const d=Math.abs(f-Math.round(f))/g,t=Math.max(0,Math.min(1,(d-.55*s)/(.9*s)));
+    L[i]=1-t*t*(3-2*t);B[i]=Math.floor(f)&1;
   }
   img=cx.createImageData(W,H);
 }
 function paint(p){
-  const L=.06+.42*p,d=img.data,wall=[244,247,247],Tr=[];
-  for(let y=0;y<H;y++)Tr[y]=T0+(TH-T0)*Math.exp(-(1-y/(H-1))/L);
-  for(let y=0;y<H;y++){
-    const T=Tr[y];
-    let c=cmap((T-T0)/(TH-T0));
-    if(T<TM)c=c.map(v=>v*.82+14);
-    if(y<H-1&&T<TM&&Tr[y+1]>=TM||y>0&&T>=TM&&Tr[y-1]<TM)c=[255,246,226];
-    const w=c.map((v,k)=>v*.3+wall[k]*.7);
-    for(let x=0;x<W;x++){const a=A[y*W+x],i=(y*W+x)*4;d[i]=w[0]+(c[0]-w[0])*a;d[i+1]=w[1]+(c[1]-w[1])*a;d[i+2]=w[2]+(c[2]-w[2])*a;d[i+3]=255}
+  const d=img.data,edge=p*(W+120)-60;
+  for(let x=0;x<W;x++){
+    const c=grad((x/W)*.75+.25*Math.sin(x/W*Math.PI)),m=Math.max(0,Math.min(1,(edge-x)/60));
+    for(let y=0;y<H;y++){
+      const i=y*W+x,k=i*4,a=L[i]*m*(.55+.45*(1-y/H)),b=B[i]?6:0;
+      d[k]=BG[0]+b+(c[0]-BG[0]-b)*a;d[k+1]=BG[1]+b+(c[1]-BG[1]-b)*a;d[k+2]=BG[2]+b+(c[2]-BG[2]-b)*a;d[k+3]=255;
+    }
   }
   cx.putImageData(img,0,0);
 }
-function frame(now){
-  if(!start)start=now;const t=Math.min(1,(now-start)/DUR),p=1-Math.pow(1-t,3);
-  paint(p);if(t<1)raf=requestAnimationFrame(frame);
-}
+function frame(now){if(!start)start=now;const t=Math.min(1,(now-start)/DUR);paint(1-Math.pow(1-t,3));if(t<1)raf=requestAnimationFrame(frame)}
 function run(){cancelAnimationFrame(raf);field();if(reduce||start&&performance.now()-start>DUR)paint(1);else raf=requestAnimationFrame(frame)}
 const ro=new ResizeObserver(()=>run());ro.observe(cv.parentElement);
 }
