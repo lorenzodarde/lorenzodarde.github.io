@@ -51,7 +51,7 @@ nav .links a:hover{color:var(--on-deep)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,28,36,.58) 0%,rgba(8,28,36,.34) 40%,rgba(8,28,36,.38) 70%,rgba(8,28,36,.72) 100%)}
 .hero>.wrap{position:relative;z-index:2}
 .hero h1,.intro p{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 18px rgba(0,0,0,.45)}
-.hgrid{display:grid;grid-template-columns:clamp(240px,27vw,380px) minmax(0,1fr);gap:24px clamp(32px,4.5vw,64px);align-items:center}
+.hgrid{display:grid;grid-template-columns:clamp(240px,27vw,380px) minmax(0,1fr);gap:24px clamp(32px,4.5vw,64px);align-items:start}
 .hmain{display:flex;flex-direction:column;justify-content:flex-end}
 .hero h1{margin:0;font-size:clamp(36px,5.4vw,76px);line-height:.92;font-weight:850;font-stretch:125%;letter-spacing:-.015em}
 .hero h1 span{display:block}
@@ -64,10 +64,10 @@ nav .links a:hover{color:var(--on-deep)}
 .btn.main{background:var(--hot);border-color:var(--hot);color:#14232a}
 .btn.main:hover{background:#ff936f}
 .intro .now{font-weight:700;font-size:19px;line-height:1.35;margin-bottom:10px}
-.portrait{position:relative;margin:0;filter:drop-shadow(0 8px 24px rgba(0,0,0,.3))}
-.portrait img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
+.portrait{position:relative;margin:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(233,242,243,.14),0 10px 30px rgba(0,0,0,.3)}
+.portrait img{display:block;width:100%;height:auto}
 .portrait span{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(36px,5vw,64px);font-weight:850;font-stretch:125%;color:var(--on-soft)}
-.portrait.noimg{aspect-ratio:1;border-radius:12px;background:#1c4a56}.portrait.noimg img{display:none}.portrait.noimg span{display:grid}
+.portrait.noimg{aspect-ratio:1;background:#1c4a56}.portrait.noimg img{display:none}.portrait.noimg span{display:grid}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.portrait{width:220px}}
 </style>
 <header class="top">
@@ -77,7 +77,7 @@ nav .links a:hover{color:var(--on-deep)}
   </div></nav>
   <div class="hero"><img class="herobg" src="media/hero.webp" srcset="media/hero-sm.webp 1200w, media/hero.webp 2400w" sizes="100vw" alt="" aria-hidden="true"><div class="wrap">
     <div class="hgrid">
-    <figure class="portrait"><img src="media/headshot-cut.webp" alt="Portrait of Lorenzo Dardengo" width="1200" height="1128"><span aria-hidden="true">LD</span></figure>
+    <figure class="portrait"><img src="media/headshot-square.webp" alt="Portrait of Lorenzo Dardengo" width="1000" height="1000"><span aria-hidden="true">LD</span></figure>
     <div class="hmain">
     <h1><span>Lorenzo</span><span>Dardengo</span></h1>
     <div class="intro">
@@ -240,7 +240,7 @@ const P=[
         ["pcm-setup-photo","Test setup: FLIR thermal camera on a tripod, hot plate and thermocouple stand.","50% 54%"],
         ["pcm-samples","Printed PLA samples: gyroid, diamond and columnar lattices."],
         ["pcm-ir-frames","IR camera frames during the test: gyroid (left) and columnar (right)."]]},
- {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Stiffness and conductivity of two-phase composites",
+ {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Homogenization of two-material structures for design space investigation",
   sum:"Computational homogenization of PLA/TPU composites, to see how the arrangement of two materials controls stiffness and thermal conductivity at the same time.",
   did:["Wrote a MATLAB voxel finite-element homogenization code with a randomizer that generates two-phase microstructures. It matches COMSOL's stationary result in under a second, against 2–3 s.",
        "Ran a convergence study against an n = 100 reference and chose 25 voxels per side as the balance of accuracy and cost.",
@@ -248,11 +248,10 @@ const P=[
        "Compared columnar, gyroid and diamond arrangements at fixed composition, with post-processing in Jupyter."],
   res:"The columnar arrangement beats the whole random cloud in both properties at once. The gyroid becomes stiffer than the diamond above a TPU fraction of about 0.30, by up to 7% at 0.50, reversing the usual order reported in the literature.",
   tools:["MATLAB","Voxel FEM","Homogenization","Python and Jupyter","DelftBlue HPC"],
-  imgs:[["tpms-configurations","Columnar, gyroid and diamond arrangements of the two phases at fixed composition.",1],
-        ["tpms-randomizer","A random two-phase voxel microstructure, with the TPU voxels shown.",1],
-        ["tpms-design-space","Design space over all compositions: effective conductivity against stiffness, 500 realisations per point.",1],
-        ["tpms-bounds","Finite-element results inside the Voigt–Reuss and Hashin–Shtrikman bounds.",1],
-        ["tpms-gyroid-diamond","Gyroid against diamond across compositions.",1]]},
+  imgs:[["tpms-voxels","A random two-phase structure from the randomizer, shown voxel by voxel in a 100 mm cube.",1],
+        ["tpms-resolution","Voxel resolution study: structures at n = 10, 25 and 50 voxels per side.",1],
+        ["tpms-arrangements","Columnar, gyroid and diamond arrangements at about equal composition, with mid-plane sections and the computed stiffness and conductivity.",1],
+        ["tpms-stiffness-conductivity","Stiffness against conductivity: empirical fits to the FEM means (left), and FEM against the rule of mixtures and Mori–Tanaka (right).",1]]},
  {id:"hydrofoil",short:"CFRP hydrofoil",ctx:"Composite Materials for Structural Applications, Politecnico di Milano, 2025. Team of four.",title:"Carbon-fibre windsurf hydrofoil",
   sum:"Structural design of a freeride windsurf foil: CFRP sandwich mast and wings on a PVC foam core, joined to a CNC-machined aluminium fuselage.",
   did:["Selected the materials: Toray T800S/ER453 prepreg skins on Divinycell H80 foam, and 6061-T6 aluminium for the fuselage.",
