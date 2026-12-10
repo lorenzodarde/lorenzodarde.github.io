@@ -77,7 +77,7 @@ nav .links a:hover{color:var(--on-deep)}
   </div></nav>
   <div class="hero"><img class="herobg" src="media/hero.webp" srcset="media/hero-sm.webp 1200w, media/hero.webp 2400w" sizes="100vw" alt="" aria-hidden="true"><div class="wrap">
     <div class="hgrid">
-    <figure class="portrait"><img src="https://avatars.githubusercontent.com/u/276557698?v=4&amp;s=460" alt="Portrait of Lorenzo Dardengo" width="460" height="460"><span aria-hidden="true">LD</span></figure>
+    <figure class="portrait"><img src="media/portrait.webp" alt="Portrait of Lorenzo Dardengo" width="400" height="400"><span aria-hidden="true">LD</span></figure>
     <div class="hmain">
     <h1><span>Lorenzo</span><span>Dardengo</span></h1>
     <div class="intro">
@@ -231,13 +231,13 @@ const P=[
        "Rebuilt the experiment in COMSOL, from conduction only to surface-to-surface radiation and natural convection of the molten PCM, and ran the heavy models on the DelftBlue cluster."],
   res:"The gyroid delayed the surface temperature rise the longest, with the flattest latent-heat plateau; the columnar lattice charged the PCM fastest but let heat through sooner. Adding cavity radiation (ε = 0.9) brought the model to within 0.1 K of the empty-sample experiment at 90 minutes, from 1.06 K with conduction alone.",
   tools:["COMSOL","nTop","IR thermography","3D printing","DelftBlue HPC"],
-  imgs:[["pcm-ir-camera","IR camera frames of the columnar, diamond and gyroid samples, empty and PCM-filled.",1],
-        ["pcm-setup","Test setup: IR camera over the hot plate, printed samples and the PCM.",1],
-        ["pcm-geometries","Gyroid, columnar and diamond lattices designed in nTop.",1],
-        ["pcm-rig","Rig cross-section: hot plate, aluminium spreader, PLA lattice with PCM, IR camera above.",1],
-        ["pcm-temperature","Top-surface temperature over 90 minutes, empty (dashed) and PCM-filled (solid).",1],
-        ["pcm-comsol-validation","COMSOL with conduction and cavity radiation, compared with the empty columnar experiment.",1],
-        ["pcm-inclusions","COMSOL study of inclusion shape: eight PCM cubes against eight spheres of the same volume.",1]]},
+  imgs:[["pcm-shape-study","COMSOL design study: eight PCM cubes (at 1530 s) against eight spheres of the same volume (at 1630 s).",1],
+        ["pcm-heat-direction","18 PCM cubes heated along x (top) and along y (bottom): latent and sensible heat absorbed over time.",1],
+        ["pcm-lattices","Gyroid, columnar and diamond lattices designed in nTop.",1],
+        ["pcm-rig-section","Rig cross-section: hot plate, aluminium spreader, PLA lattice filled with PCM under a thin lid, thermocouples and the IR camera above.",1],
+        ["pcm-setup-photo","Test setup: FLIR thermal camera on a tripod, hot plate and thermocouple stand."],
+        ["pcm-samples","Printed PLA samples: gyroid, diamond and columnar lattices."],
+        ["pcm-ir-frames","IR camera frames during the test: gyroid (left) and columnar (right)."]]},
  {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Stiffness and conductivity of two-phase composites",
   sum:"Computational homogenization of PLA/TPU composites, to see how the arrangement of two materials controls stiffness and thermal conductivity at the same time.",
   did:["Wrote a MATLAB voxel finite-element homogenization code with a randomizer that generates two-phase microstructures. It matches COMSOL's stationary result in under a second, against 2–3 s.",
