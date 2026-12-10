@@ -280,11 +280,13 @@ const P=[
        "Identified deposition defects, partial crystallisation of the coating and corrosion attack on the samples."],
   res:"Coated samples showed a corrosion rate more than 80% lower than uncoated steel.",
   tools:["SEM","XRD","Raman","ATR-FTIR","Pulsed laser deposition"],
-  imgs:[["coat-cross-section","SEM cross-section of the alumina coating on steel."],
-        ["coat-xrd","XRD pattern of sample TRIEX 1 after etching, with γ-Al₂O₃ peaks marked."],
-        ["coat-samples","Tube samples used in the tests."],
-        ["coat-corrosion","SEM: deep corrosive attack on sample TRIEX 2."],
-        ["coat-sem-crystals","SEM top view of a sample surface at ×5,000."]]}
+  imgs:[["coat-samples","Test samples: TRIEX 1 and TRIEX 2 tubes, exposed to Pb-16Li, then etched.",1],
+        ["coat-pre","TRIEX 1 before etching: Raman spectra, and XRD pattern with Fe, PbO and Li₂CO₃ peaks.",1],
+        ["coat-pre-sem","TRIEX 1 before etching: SEM top view (×500).",1],
+        ["coat-post-raman","TRIEX 1 after etching: Raman spectrum compared with as-deposited Al₂O₃.",1],
+        ["coat-post-xrd","TRIEX 1 after etching: XRD with γ-Al₂O₃ peaks, showing crystallised alumina, surface compounds and LiAlO₂.",1],
+        ["coat-post-sem","TRIEX 1 after etching: SEM cross-section of the alumina coating on the steel (×5,000).",1],
+        ["coat-uncoated","Uncoated sample: deep corrosive attack in cross-section (×2,000) and surface crystals (×5,000).",1]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const src=f=>`media/${f}.webp`;
