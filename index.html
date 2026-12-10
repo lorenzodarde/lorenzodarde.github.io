@@ -143,26 +143,32 @@ nav .links a:hover{color:var(--on-deep)}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
 .tl time{font-size:15px;color:var(--soft);white-space:nowrap;padding-top:2px}
+.when{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.logo{display:block;width:auto;height:auto;max-width:150px;max-height:40px}
+.logo.tall{max-height:72px}
+.logo.d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.l{display:none}:root:not([data-theme=light]) .logo.d{display:block}}
+:root[data-theme=dark] .logo.l{display:none}:root[data-theme=dark] .logo.d{display:block}
 .tl h3{margin:0;font-size:19px;font-weight:700}
 .tl .org{margin:0 0 6px;color:var(--soft);font-size:15px}
 .tl p{margin:0;max-width:68ch}
 .sub{margin:clamp(32px,4vw,48px) 0 6px;font-size:20px;font-weight:750;font-stretch:110%}
-@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}.when{flex-direction:row;align-items:center;justify-content:space-between}.logo{max-height:28px;max-width:110px}.logo.tall{max-height:40px}}
 </style>
 <section class="band alt" id="experience">
   <div class="wrap">
     <h2>Experience</h2>
     <ol class="tl">
-      <li><time>Feb 2027 – present</time><div><h3>Manufacturing Engineer</h3><p class="org">ASML, Veldhoven</p></div></li>
-      <li><time>Aug 2026 – Jan 2027</time><div><h3>Data Engineer Intern</h3><p class="org">ASML, CRE Process Technology, Veldhoven</p><p>Designed Azure and Databricks data architecture for capacity and consumption data across more than ten production utilities, and built a Python analytics platform combining forecasts, infrastructure projects and cost analyses for DUV and EUV production planning.</p></div></li>
-      <li><time>Mar 2026 – Aug 2026</time><div><h3>Researcher, Mechanical Engineering</h3><p class="org">TU Delft, Delft</p><p>MSc thesis on PCM-filled lattices and computational homogenization of TPMS composites. Automated MATLAB and COMSOL workflows, run on the DelftBlue cluster with Slurm.</p></div></li>
-      <li><time>Mar 2023 – Jul 2023</time><div><h3>R&amp;D Intern</h3><p class="org">X-NANO, Milan</p><p>XRD, SEM and FTIR characterisation of protective coatings after permeation and corrosion tests, for fusion reactor applications.</p></div></li>
+      <li><div class="when"><time>Feb 2027 – present</time><img class="logo l" src="media/logo-asml.webp" alt="ASML" loading="lazy"><img class="logo d" src="media/logo-asml-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>Manufacturing Engineer</h3><p class="org">ASML, Veldhoven</p></div></li>
+      <li><div class="when"><time>Aug 2026 – Jan 2027</time><img class="logo l" src="media/logo-asml.webp" alt="ASML" loading="lazy"><img class="logo d" src="media/logo-asml-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>Data Engineer Intern</h3><p class="org">ASML, CRE Process Technology, Veldhoven</p><p>Designed Azure and Databricks data architecture for capacity and consumption data across more than ten production utilities, and built a Python analytics platform combining forecasts, infrastructure projects and cost analyses for DUV and EUV production planning.</p></div></li>
+      <li><div class="when"><time>Mar 2026 – Aug 2026</time><img class="logo l" src="media/logo-tudelft.webp" alt="TU Delft" loading="lazy"><img class="logo d" src="media/logo-tudelft-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>Researcher, Mechanical Engineering</h3><p class="org">TU Delft, Delft</p><p>MSc thesis on PCM-filled lattices and computational homogenization of TPMS composites. Automated MATLAB and COMSOL workflows, run on the DelftBlue cluster with Slurm.</p></div></li>
+      <li><div class="when"><time>Mar 2023 – Jul 2023</time><img class="logo l" src="media/logo-xnano.webp" alt="X-NANO" loading="lazy"><img class="logo d" src="media/logo-xnano-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>R&amp;D Intern</h3><p class="org">X-NANO, Milan</p><p>XRD, SEM and FTIR characterisation of protective coatings after permeation and corrosion tests, for fusion reactor applications.</p></div></li>
     </ol>
     <p class="sub">Education</p>
     <ol class="tl">
-      <li><time>Sep 2023 – Apr 2027</time><div><h3>Double MSc, Mechanical Engineering and Materials &amp; Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p><p>GPA 28.8/30 and 29/30. Thesis research at TU Delft.</p></div></li>
-      <li><time>Aug 2024 – Dec 2024</time><div><h3>Exchange semester, Mechanical Engineering</h3><p class="org">NTNU, Trondheim</p><p>Monte Carlo surface modelling and finite-element simulation of aluminium tube bending.</p></div></li>
-      <li><time>Sep 2020 – Sep 2023</time><div><h3>BSc, Materials and Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p></div></li>
+      <li><div class="when"><time>Sep 2023 – Apr 2027</time><img class="logo l tall" src="media/logo-polimi.webp" alt="Politecnico di Milano" loading="lazy"><img class="logo d tall" src="media/logo-polimi-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>Double MSc, Mechanical Engineering and Materials &amp; Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p><p>GPA 28.8/30 and 29/30. Thesis research at TU Delft.</p></div></li>
+      <li><div class="when"><time>Aug 2024 – Dec 2024</time><img class="logo l" src="media/logo-ntnu.webp" alt="NTNU" loading="lazy"><img class="logo d" src="media/logo-ntnu-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>Exchange semester, Mechanical Engineering</h3><p class="org">NTNU, Trondheim</p><p>Monte Carlo surface modelling and finite-element simulation of aluminium tube bending.</p></div></li>
+      <li><div class="when"><time>Sep 2020 – Sep 2023</time><img class="logo l tall" src="media/logo-polimi.webp" alt="Politecnico di Milano" loading="lazy"><img class="logo d tall" src="media/logo-polimi-dark.webp" alt="" aria-hidden="true" loading="lazy"></div><div><h3>BSc, Materials and Nanotechnology Engineering</h3><p class="org">Politecnico di Milano</p></div></li>
     </ol>
   </div>
 </section>
