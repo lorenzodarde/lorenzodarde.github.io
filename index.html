@@ -99,11 +99,6 @@ nav .links a:hover{color:var(--on-deep)}
 .pidx a{flex:none;font-size:14px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .pidx a:hover{border-color:var(--ink)}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
-.proj.lead{grid-template-columns:minmax(0,1fr)}
-.proj.lead .stage{aspect-ratio:21/9}
-.proj.lead .ptext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,56px)}
-.proj.lead .ptext>.head,.proj.lead .ptext>.sum{grid-column:1}
-.proj.lead .ptext>.side{grid-column:2;grid-row:1/span 3}
 .media{margin:0}
 .stage{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--panel)}
 .stage img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
@@ -132,7 +127,7 @@ nav .links a:hover{color:var(--on-deep)}
 .res b{display:block;font-size:14px;color:var(--soft);font-weight:600}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .tags li{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--panel);color:var(--ink)}
-@media(max-width:760px){.proj,.proj.lead .ptext{grid-template-columns:minmax(0,1fr)}.proj.lead .ptext>.side{grid-column:1;grid-row:auto}.proj.lead .stage{aspect-ratio:16/10}}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <section class="band" id="projects">
@@ -294,7 +289,7 @@ const P=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const src=f=>`media/${f}.webp`;
 document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("")+`<a href="#electronics">Electronics</a>`;
-document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj${i?"":" lead"}" id="${esc(p.id)}">
+document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj" id="${esc(p.id)}">
 <figure class="media"><div class="stage${p.imgs[0][2]?" paper":""}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" tabindex="0"${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
 ${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc(p.title)}">${p.imgs.map((m,k)=>`<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${esc(m[1])}"><img src="${src(m[0])}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</figure>
 <div class="ptext"><div class="head"><p class="ctx">${esc(p.ctx)}</p><h3>${esc(p.title)}</h3></div><p class="sum">${esc(p.sum)}</p>
