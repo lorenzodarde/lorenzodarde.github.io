@@ -104,7 +104,15 @@ nav .links a:hover{color:var(--on-deep)}
 .proj.lead .ptext>.side{grid-column:2;grid-row:1/span 3}
 .media{margin:0}
 .stage{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--panel)}
-.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.stage.paper{background:#fff}
+.lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(6,18,22,.985);cursor:zoom-out}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:100%;display:grid;justify-items:center;gap:10px}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px}
+.lb.paper img{background:#fff;padding:8px}
+.lb figcaption{color:#e8f1f2;font-size:14px;max-width:70ch;text-align:center}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(232,241,242,.12);color:#e8f1f2;font-size:24px;cursor:pointer}
 .media figcaption{font-size:13px;line-height:1.45;color:var(--soft);margin-top:8px;min-height:2.9em}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-top:4px}
 .thumbs button{flex:none;width:78px;height:54px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.75}
@@ -206,6 +214,7 @@ footer{background:var(--deep);color:var(--on-soft);font-size:13px;padding:0 max(
 </section>
 <footer><div class="wrap">© 2026 Lorenzo Dardengo</div></footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Close">×</button></div>
 <script>
 {
 /* Projects: edit here. Images live in media/; each entry is [file, caption]. The first image is shown large. */
@@ -246,11 +255,11 @@ const P=[
        "Compared two layups and outlined manufacturing in split moulds with autoclave curing, at a material cost of about €154."],
   res:"Swapping one 0° ply for a 90° ply, [0/±45/90]s instead of [0/0/±45]s, raised peak stress by 35% and deflection by 58%, so the [0/0/±45]s layup was kept.",
   tools:["Abaqus","Classical laminate theory","CFRP sandwich","Beam theory"],
-  imgs:[["foil-real-model","Abaqus model of the realistic foil: displacement magnitude."],
-        ["foil-layup","Skin layup: eight plies, 1.6 mm in total."],
-        ["foil-displacement","Simplified model: displacement under lift, counter-lift, weight and drag."],
-        ["foil-stress","Maximum principal stress. The mast–fuselage joint is the most loaded point."],
-        ["foil-layup-comparison","Vertical displacement with the two layups."]]},
+  imgs:[["foil-components","Foil components: mast, front wing, back wing and fuselage. Diagram: Surfoon.",1],
+        ["foil-analytical","Analytical simplification: free-body scheme, and beam-theory stresses and deflections for fuselage, mast and front wing.",1],
+        ["foil-fe-model","Simplified model in Abaqus: the two skin layups (8 plies, 1.6 mm) and the ply orientations on mast, fuselage and wings."],
+        ["foil-results","Simplified model results: S11 and maximum principal stress for the two layups."],
+        ["foil-real-validation","Realistic model validation: loads and boundary conditions, and vertical displacement U3."]]},
  {id:"propeller",short:"Propeller CAD",ctx:"Surface Modeling for Engineering Applications, Politecnico di Milano, 2025. Team of three.",title:"Ship propeller: from scan to surface model",
   sum:"Reverse engineering a ship propeller into a clean NURBS model: 3D scan, mesh repair, hub and blade modelling in Rhino, then a deviation check against the scan.",
   did:["Modelled the blades in Rhino with direct commands, without Grasshopper: vertical sections with NetworkSrf, then Sweep2 with the leading and trailing edges as rails, checking continuity with zebra analysis.",
@@ -281,7 +290,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const src=f=>`media/${f}.webp`;
 document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("")+`<a href="#electronics">Electronics</a>`;
 document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj${i?"":" lead"}" id="${esc(p.id)}">
-<figure class="media"><div class="stage"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}"${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
+<figure class="media"><div class="stage${p.imgs[0][2]?" paper":""}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" tabindex="0"${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
 ${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc(p.title)}">${p.imgs.map((m,k)=>`<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${esc(m[1])}"><img src="${src(m[0])}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</figure>
 <div class="ptext"><div class="head"><p class="ctx">${esc(p.ctx)}</p><h3>${esc(p.title)}</h3></div><p class="sum">${esc(p.sum)}</p>
 <div class="side"><ul class="did">${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>${p.res?`<p class="res"><b>Outcome</b>${esc(p.res)}</p>`:""}
@@ -291,9 +300,16 @@ ${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc
 document.getElementById("plist").addEventListener("click",e=>{
   const b=e.target.closest(".thumbs button");if(!b)return;
   const a=b.closest("article"),p=P.find(x=>x.id===a.id),m=p.imgs[+b.dataset.k],im=a.querySelector(".stage img");
-  im.src=src(m[0]);im.alt=m[1];a.querySelector("figcaption").textContent=m[1];
+  im.src=src(m[0]);im.alt=m[1];a.querySelector("figcaption").textContent=m[1];im.parentElement.classList.toggle("paper",!!m[2]);
   a.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
 });
+/* Full-screen view: click or press Enter on the large image */
+const lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector("figcaption");
+const openLb=im=>{lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lb.classList.toggle("paper",im.parentElement.classList.contains("paper"));lb.classList.add("on");lb.querySelector("button").focus()};
+const closeLb=()=>lb.classList.remove("on");
+document.getElementById("plist").addEventListener("click",e=>{const im=e.target.closest(".stage img");if(im)openLb(im)});
+document.getElementById("plist").addEventListener("keydown",e=>{const im=e.target.closest(".stage img");if(im&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLb(im)}});
+lb.addEventListener("click",closeLb);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 /* Hero background: decorative contour lines of a smooth field, drawn once with a left-to-right sweep */
 const me=document.querySelector(".portrait"),mi=me.querySelector("img");
