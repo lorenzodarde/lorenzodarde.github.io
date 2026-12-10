@@ -100,8 +100,8 @@ nav .links a:hover{color:var(--on-deep)}
 .pidx a:hover{border-color:var(--ink)}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
 .media{margin:0}
-.stage{display:flex;justify-content:center}
-.stage img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.stage{aspect-ratio:16/10}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;cursor:zoom-in}
 .stage.paper img{background:#fff}
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(6,18,22,.985);cursor:zoom-out}
 .lb.on{display:grid}
@@ -225,13 +225,13 @@ const P=[
        "Rebuilt the experiment in COMSOL, from conduction only to surface-to-surface radiation and natural convection of the molten PCM, and ran the heavy models on the DelftBlue cluster."],
   res:"The gyroid delayed the surface temperature rise the longest, with the flattest latent-heat plateau; the columnar lattice charged the PCM fastest but let heat through sooner. Adding cavity radiation (ε = 0.9) brought the model to within 0.1 K of the empty-sample experiment at 90 minutes, from 1.06 K with conduction alone.",
   tools:["COMSOL","nTop","IR thermography","3D printing","DelftBlue HPC"],
-  imgs:[["pcm-ir-camera","IR camera frames of the columnar, diamond and gyroid samples, empty and PCM-filled."],
-        ["pcm-setup","Test setup: IR camera over the hot plate, printed samples and the PCM."],
-        ["pcm-geometries","Gyroid, columnar and diamond lattices designed in nTop."],
-        ["pcm-rig","Rig cross-section: hot plate, aluminium spreader, PLA lattice with PCM, IR camera above."],
-        ["pcm-temperature","Top-surface temperature over 90 minutes, empty (dashed) and PCM-filled (solid)."],
-        ["pcm-comsol-validation","COMSOL with conduction and cavity radiation, compared with the empty columnar experiment."],
-        ["pcm-inclusions","COMSOL study of inclusion shape: eight PCM cubes against eight spheres of the same volume."]]},
+  imgs:[["pcm-ir-camera","IR camera frames of the columnar, diamond and gyroid samples, empty and PCM-filled.",1],
+        ["pcm-setup","Test setup: IR camera over the hot plate, printed samples and the PCM.",1],
+        ["pcm-geometries","Gyroid, columnar and diamond lattices designed in nTop.",1],
+        ["pcm-rig","Rig cross-section: hot plate, aluminium spreader, PLA lattice with PCM, IR camera above.",1],
+        ["pcm-temperature","Top-surface temperature over 90 minutes, empty (dashed) and PCM-filled (solid).",1],
+        ["pcm-comsol-validation","COMSOL with conduction and cavity radiation, compared with the empty columnar experiment.",1],
+        ["pcm-inclusions","COMSOL study of inclusion shape: eight PCM cubes against eight spheres of the same volume.",1]]},
  {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Stiffness and conductivity of two-phase composites",
   sum:"Computational homogenization of PLA/TPU composites, to see how the arrangement of two materials controls stiffness and thermal conductivity at the same time.",
   did:["Wrote a MATLAB voxel finite-element homogenization code with a randomizer that generates two-phase microstructures. It matches COMSOL's stationary result in under a second, against 2–3 s.",
@@ -240,11 +240,11 @@ const P=[
        "Compared columnar, gyroid and diamond arrangements at fixed composition, with post-processing in Jupyter."],
   res:"The columnar arrangement beats the whole random cloud in both properties at once. The gyroid becomes stiffer than the diamond above a TPU fraction of about 0.30, by up to 7% at 0.50, reversing the usual order reported in the literature.",
   tools:["MATLAB","Voxel FEM","Homogenization","Python and Jupyter","DelftBlue HPC"],
-  imgs:[["tpms-configurations","Columnar, gyroid and diamond arrangements of the two phases at fixed composition."],
-        ["tpms-randomizer","A random two-phase voxel microstructure, with the TPU voxels shown."],
-        ["tpms-design-space","Design space over all compositions: effective conductivity against stiffness, 500 realisations per point."],
-        ["tpms-bounds","Finite-element results inside the Voigt–Reuss and Hashin–Shtrikman bounds."],
-        ["tpms-gyroid-diamond","Gyroid against diamond across compositions."]]},
+  imgs:[["tpms-configurations","Columnar, gyroid and diamond arrangements of the two phases at fixed composition.",1],
+        ["tpms-randomizer","A random two-phase voxel microstructure, with the TPU voxels shown.",1],
+        ["tpms-design-space","Design space over all compositions: effective conductivity against stiffness, 500 realisations per point.",1],
+        ["tpms-bounds","Finite-element results inside the Voigt–Reuss and Hashin–Shtrikman bounds.",1],
+        ["tpms-gyroid-diamond","Gyroid against diamond across compositions.",1]]},
  {id:"hydrofoil",short:"CFRP hydrofoil",ctx:"Composite Materials for Structural Applications, Politecnico di Milano, 2025. Team of four.",title:"Carbon-fibre windsurf hydrofoil",
   sum:"Structural design of a freeride windsurf foil: CFRP sandwich mast and wings on a PVC foam core, joined to a CNC-machined aluminium fuselage.",
   did:["Selected the materials: Toray T800S/ER453 prepreg skins on Divinycell H80 foam, and 6061-T6 aluminium for the fuselage.",
