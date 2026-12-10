@@ -103,6 +103,7 @@ nav .links a:hover{color:var(--on-deep)}
 .stage{aspect-ratio:16/10}
 .stage img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;cursor:zoom-in}
 .stage.paper img{background:#fff}
+.stage.cover img{object-fit:cover}
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(6,18,22,.985);cursor:zoom-out}
 .lb.on{display:grid}
 .lb figure{margin:0;max-width:100%;display:grid;justify-items:center;gap:10px}
@@ -221,7 +222,8 @@ footer{background:var(--deep);color:var(--on-soft);font-size:13px;padding:0 max(
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Close">×</button></div>
 <script>
 {
-/* Projects: edit here. Images live in media/; each entry is [file, caption]. The first image is shown large. */
+/* Projects: edit here. Images live in media/; each entry is [file, caption, option]. The first image is shown large.
+   option: 1 = white background; "50% 60%" = photo fills the frame, cropped around that point (the full photo opens on click). */
 const P=[
  {id:"pcm-lattice",short:"PCM lattices",ctx:"MSc thesis, TU Delft and Politecnico di Milano, 2026",title:"Thermal buffering in PCM-filled lattices",
   sum:"Part of TU Delft's PANTAREI project, which is developing 3D-printed building panels that regulate temperature with a phase-change material (PCM). I studied whether the internal geometry of a PLA lattice changes how the PCM absorbs and releases heat, in COMSOL and on a test rig I built.",
@@ -235,7 +237,7 @@ const P=[
         ["pcm-heat-direction","18 PCM cubes heated along x (top) and along y (bottom): latent and sensible heat absorbed over time.",1],
         ["pcm-lattices","Gyroid, columnar and diamond lattices designed in nTop.",1],
         ["pcm-rig-section","Rig cross-section: hot plate, aluminium spreader, PLA lattice filled with PCM under a thin lid, thermocouples and the IR camera above.",1],
-        ["pcm-setup-photo","Test setup: FLIR thermal camera on a tripod, hot plate and thermocouple stand."],
+        ["pcm-setup-photo","Test setup: FLIR thermal camera on a tripod, hot plate and thermocouple stand.","50% 54%"],
         ["pcm-samples","Printed PLA samples: gyroid, diamond and columnar lattices."],
         ["pcm-ir-frames","IR camera frames during the test: gyroid (left) and columnar (right)."]]},
  {id:"tpms",short:"Homogenization",ctx:"MSc thesis, TU Delft, 2026",title:"Stiffness and conductivity of two-phase composites",
@@ -259,7 +261,7 @@ const P=[
        "Compared two layups and outlined manufacturing in split moulds with autoclave curing, at a material cost of about €154."],
   res:"Swapping one 0° ply for a 90° ply, [0/±45/90]s instead of [0/0/±45]s, raised peak stress by 35% and deflection by 58%, so the [0/0/±45]s layup was kept.",
   tools:["Abaqus","Classical laminate theory","CFRP sandwich","Beam theory"],
-  imgs:[["foil-action","A windsurf foil in use: the board rides above the water on the mast and wings."],
+  imgs:[["foil-action","A windsurf foil in use: the board rides above the water on the mast and wings.","50% 66%"],
         ["foil-components","Foil components: mast, front wing, back wing and fuselage. Diagram: Surfoon.",1],
         ["foil-analytical","Analytical simplification: free-body scheme, and beam-theory stresses and deflections for fuselage, mast and front wing.",1],
         ["foil-fe-model","Simplified model in Abaqus: the two skin layups (8 plies, 1.6 mm) and the ply orientations on mast, fuselage and wings."],
@@ -295,9 +297,11 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const src=f=>`media/${f}.webp`;
+const fit=m=>m[2]===1?" paper":typeof m[2]==="string"?" cover":"";
+const pos=m=>typeof m[2]==="string"?` style="object-position:${esc(m[2])}"`:"";
 document.getElementById("pidx").innerHTML=P.map(p=>`<a href="#${esc(p.id)}">${esc(p.short)}</a>`).join("")+`<a href="#electronics">Electronics</a>`;
 document.getElementById("plist").innerHTML=P.map((p,i)=>`<article class="proj" id="${esc(p.id)}">
-<figure class="media"><div class="stage${p.imgs[0][2]?" paper":""}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" tabindex="0"${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
+<figure class="media"><div class="stage${fit(p.imgs[0])}"><img src="${src(p.imgs[0][0])}" alt="${esc(p.imgs[0][1])}" tabindex="0"${pos(p.imgs[0])}${i?' loading="lazy"':''}></div><figcaption>${esc(p.imgs[0][1])}</figcaption>
 ${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc(p.title)}">${p.imgs.map((m,k)=>`<button type="button" data-k="${k}" aria-pressed="${!k}" aria-label="${esc(m[1])}"><img src="${src(m[0])}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</figure>
 <div class="ptext"><div class="head"><p class="ctx">${esc(p.ctx)}</p><h3>${esc(p.title)}</h3></div><p class="sum">${esc(p.sum)}</p>
 <div class="side"><ul class="did">${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>${p.res?`<p class="res"><b>Outcome</b>${esc(p.res)}</p>`:""}
@@ -307,7 +311,7 @@ ${p.imgs.length>1?`<div class="thumbs" role="group" aria-label="Images for ${esc
 document.getElementById("plist").addEventListener("click",e=>{
   const b=e.target.closest(".thumbs button");if(!b)return;
   const a=b.closest("article"),p=P.find(x=>x.id===a.id),m=p.imgs[+b.dataset.k],im=a.querySelector(".stage img");
-  im.src=src(m[0]);im.alt=m[1];a.querySelector("figcaption").textContent=m[1];im.parentElement.classList.toggle("paper",!!m[2]);
+  im.src=src(m[0]);im.alt=m[1];a.querySelector("figcaption").textContent=m[1];const st=im.parentElement;st.classList.toggle("paper",m[2]===1);st.classList.toggle("cover",typeof m[2]==="string");im.style.objectPosition=typeof m[2]==="string"?m[2]:"";
   a.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
 });
 /* Full-screen view: click or press Enter on the large image */
